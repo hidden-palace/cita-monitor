@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cita Monitor</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Spain ICP appointment watcher</p>
+          <h1>Cita Monitor</h1>
+        </div>
+        <div class="actions">
+          <button id="startBtn" class="primary">Start</button>
+          <button id="stopBtn">Stop</button>
+        </div>
+      </header>
+
+      <section class="status-band">
+        <div>
+          <span class="label">Target</span>
+          <a id="targetUrl" href="#" target="_blank" rel="noreferrer">Loading...</a>
+        </div>
+        <div>
+          <span class="label">Mode</span>
+          <strong id="checkerMode">Loading</strong>
+        </div>
+        <div>
+          <span class="label">Interval</span>
+          <strong id="intervalText">15 min</strong>
+        </div>
+        <div>
+          <span class="label">State</span>
+          <strong id="runningState">Stopped</strong>
+        </div>
+      </section>
+
+      <section id="sampleWarning" class="warning" hidden>
+        Using sample config. Copy <code>config/applicants.sample.json</code> to <code>config/applicants.json</code> before live checks.
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Applicants</h2>
+          <span id="updatedAt">Not updated yet</span>
+        </div>
+        <div id="applicants" class="applicant-list"></div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Activity</h2>
+        </div>
+        <div id="logs" class="logs"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

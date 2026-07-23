@@ -1,0 +1,104 @@
+{
+  "targetUrl": "https://icp.administracionelectronica.gob.es/icpplus/index.html",
+  "defaultIntervalMs": 900000,
+  "minimumIntervalMs": 300000,
+  "checker": {
+    "mode": "mock",
+    "headless": true,
+    "browserChannel": "chrome",
+    "timeoutMs": 45000,
+    "closedMatchers": [
+      "en este momento no hay citas disponibles para la reserva sin cl@ve",
+      "no hay citas disponibles para la reserva sin cl@ve"
+    ],
+    "openMatchers": [
+      "seleccione una cita",
+      "seleccione el día",
+      "seleccione la hora",
+      "elija una cita",
+      "elija el día"
+    ],
+    "blockedMatchers": [
+      "captcha",
+      "demasiadas solicitudes",
+      "too many requests",
+      "acceso denegado",
+      "navegación inválida",
+      "su sesión ha caducado",
+      "servicio no disponible"
+    ],
+    "steps": [
+      {
+        "type": "selectByText",
+        "selectors": ["#form", "select[name='form']", "select"],
+        "text": "Barcelona"
+      },
+      {
+        "type": "clickButton",
+        "text": "Aceptar"
+      },
+      {
+        "type": "selectFirstAvailable",
+        "selectors": ["#sede", "select[name='sede']", "select"]
+      },
+      {
+        "type": "selectByText",
+        "selectors": ["select[name^='tramiteGrupo']", "select[id^='tramiteGrupo']", "select"],
+        "text": "TOMA DE HUELLAS"
+      },
+      {
+        "type": "clickButton",
+        "text": "Aceptar"
+      },
+      {
+        "type": "clickNearText",
+        "text": "Presentación sin Cl@ve"
+      },
+      {
+        "type": "fillField",
+        "labels": ["NIE", "Número de identidad"],
+        "selectors": ["#txtIdCitado", "input[name='txtIdCitado']"],
+        "value": "{{documentNumber}}"
+      },
+      {
+        "type": "fillField",
+        "labels": ["Nombre y apellidos"],
+        "selectors": ["#txtDesCitado", "input[name='txtDesCitado']"],
+        "value": "{{name}}"
+      },
+      {
+        "type": "selectByText",
+        "selectors": ["#txtPaisNac", "select[name='txtPaisNac']", "select"],
+        "text": "{{nationality}}"
+      },
+      {
+        "type": "clickButton",
+        "text": "Aceptar"
+      },
+      {
+        "type": "clickButton",
+        "text": "Solicitar Cita"
+      },
+      {
+        "type": "waitForLoadState",
+        "state": "domcontentloaded"
+      }
+    ]
+  },
+  "notifications": {
+    "telegram": {
+      "enabled": false
+    }
+  },
+  "applicants": [
+    {
+      "id": "demo-applicant-1",
+      "name": "Demo Applicant",
+      "documentNumber": "X0000000A",
+      "nationality": "India",
+      "documentPath": "",
+      "enabled": true,
+      "intervalMs": 900000
+    }
+  ]
+}
